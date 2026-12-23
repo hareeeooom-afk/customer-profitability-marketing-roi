@@ -1,0 +1,47 @@
+// =============================================================================
+// Customer Profitability & Marketing ROI Analytics
+// dax_measures.dax : Power BI DAX Measure Library
+// =============================================================================
+
+Total Marketing Spend = SUM(fact_marketing_spend[spend_usd])
+
+Total Customers Acquired = DISTINCTCOUNT(dim_customer[customer_id])
+
+CAC ($) = DIVIDE([Total Marketing Spend], [Total Customers Acquired], 0)
+
+Total Revenue = SUM(fact_customer_billing[revenue_usd])
+
+Total Gross Profit = SUM(fact_customer_billing[gross_profit_usd])
+
+Total Support Cost = SUM(fact_customer_billing[support_cost_usd])
+
+Net Contribution ($) =
+[Total Gross Profit] - [Total Support Cost] - [Total Marketing Spend]
+
+Marketing ROI % =
+DIVIDE([Net Contribution ($)], [Total Marketing Spend], 0)
+
+Average ARPU = AVERAGE(dim_customer[monthly_price_usd])
+
+Gross Margin % = AVERAGE(dim_customer[gross_margin_pct])
+
+Monthly Churn Rate =
+VAR Churned = CALCULATE(COUNTROWS(dim_customer), dim_customer[is_active] = 0)
+VAR CustMonths = COUNTROWS(fact_customer_billing)
+RETURN DIVIDE(Churned, CustMonths, 0)
+
+Customer LTV ($) =
+DIVIDE([Average ARPU] * [Gross Margin %], MAX([Monthly Churn Rate], 0.008), 0)
+
+LTV : CAC Ratio = DIVIDE([Customer LTV ($)], [CAC ($)], 0)
+
+CAC Payback (Months) = DIVIDE([CAC ($)], [Average ARPU] * [Gross Margin %], 0)
+
+Cohort Retention % =
+VAR CohortSize =
+    CALCULATE(
+        DISTINCTCOUNT(dim_customer[customer_id]),
+        ALL(fact_customer_billing[month_offset])
+    )
+VAR ActiveInOffset = DISTINCTCOUNT(fact_customer_billing[customer_id])
+RETURN DIVIDE(ActiveInOffset, CohortSize, 0)

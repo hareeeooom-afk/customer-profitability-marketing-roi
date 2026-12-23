@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Customer Profitability & Marketing ROI</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+<style>
+  :root { --navy:#1E3A5F; --green:#10B981; --bg:#F1F5F9; }
+  * { box-sizing:border-box; margin:0; padding:0; font-family:'Segoe UI',system-ui,sans-serif; }
+  body { background:var(--bg); padding:20px; color:#0F172A; }
+  .header { background:var(--navy); color:#fff; padding:18px 24px; border-radius:12px; margin-bottom:18px; }
+  .header h1 { font-size:20px; } .header p { font-size:12px; opacity:.85; margin-top:3px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(420px,1fr)); gap:16px; margin-bottom:16px; }
+  .card { background:#fff; padding:18px; border-radius:10px; box-shadow:0 1px 4px rgba(15,23,42,.06); overflow-x:auto; }
+  .card h3 { font-size:14px; color:var(--navy); margin-bottom:12px; }
+  table { width:100%; border-collapse:collapse; font-size:12px; text-align:center; }
+  th { background:var(--navy); color:#fff; padding:7px; }
+  td { padding:6px; border:1px solid #fff; font-weight:600; }
+</style></head>
+<body>
+<div class="header">
+  <h1>Customer Profitability &amp; Marketing ROI Analytics</h1>
+  <p>SQL CAC/LTV Pipeline &bull; Automated Cohort Retention Heatmap &bull; Segment Profitability</p>
+</div>
+<div class="grid">
+  <div class="card"><h3>LTV : CAC Ratio by Acquisition Channel</h3><canvas id="ltvChart"></canvas></div>
+  <div class="card"><h3>Net Contribution Profit by Segment ($M)</h3><canvas id="segChart"></canvas></div>
+</div>
+<div class="card">
+  <h3>Monthly Cohort Logo Retention Heatmap (2024 Cohorts, M0–M11)</h3>
+  <table id="cohTbl"></table>
+</div>
+<script>
+const D = {"ch": [{"channel_name": "Organic / SEO", "channel_type": "Organic", "customers_acquired": 1144, "total_marketing_spend": 227922.95, "cac_usd": 199.23, "arpu_usd": 501.15, "gross_margin_pct": 0.7246, "monthly_churn_rate": 0.0222, "ltv_usd": 16390.81, "ltv_to_cac_ratio": 82.27, "cac_payback_months": 0.5, "realized_revenue": 6453243.38, "net_contribution_usd": 4126099.01, "marketing_roi_pct": 18.103}, {"channel_name": "Referral Program", "channel_type": "Earned", "customers_acquired": 733, "total_marketing_spend": 190649.85, "cac_usd": 260.1, "arpu_usd": 467.22, "gross_margin_pct": 0.7236, "monthly_churn_rate": 0.0182, "ltv_usd": 18538.31, "ltv_to_cac_ratio": 71.28, "cac_payback_months": 0.8, "realized_revenue": 3911173.23, "net_contribution_usd": 2408683.3, "marketing_roi_pct": 12.6341}, {"channel_name": "Email Nurture", "channel_type": "Owned", "customers_acquired": 707, "total_marketing_spend": 146210.51, "cac_usd": 206.8, "arpu_usd": 479.96, "gross_margin_pct": 0.7243, "monthly_churn_rate": 0.0311, "ltv_usd": 11167.03, "ltv_to_cac_ratio": 54.0, "cac_payback_months": 0.6, "realized_revenue": 3523913.33, "net_contribution_usd": 2206586.89, "marketing_roi_pct": 15.0918}, {"channel_name": "Partner Network", "channel_type": "Partner", "customers_acquired": 614, "total_marketing_spend": 351389.03, "cac_usd": 572.29, "arpu_usd": 480.37, "gross_margin_pct": 0.7238, "monthly_churn_rate": 0.0263, "ltv_usd": 13212.63, "ltv_to_cac_ratio": 23.09, "cac_payback_months": 1.6, "realized_revenue": 3285862.88, "net_contribution_usd": 1840698.94, "marketing_roi_pct": 5.2384}, {"channel_name": "Paid Search (SEM)", "channel_type": "Paid", "customers_acquired": 1083, "total_marketing_spend": 786412.17, "cac_usd": 726.14, "arpu_usd": 510.56, "gross_margin_pct": 0.7257, "monthly_churn_rate": 0.0401, "ltv_usd": 9251.01, "ltv_to_cac_ratio": 12.74, "cac_payback_months": 2.0, "realized_revenue": 5707286.4, "net_contribution_usd": 3088301.09, "marketing_roi_pct": 3.9271}, {"channel_name": "Paid Social", "channel_type": "Paid", "customers_acquired": 758, "total_marketing_spend": 632247.23, "cac_usd": 834.1, "arpu_usd": 460.39, "gross_margin_pct": 0.7229, "monthly_churn_rate": 0.0752, "ltv_usd": 4426.33, "ltv_to_cac_ratio": 5.31, "cac_payback_months": 2.5, "realized_revenue": 2963725.67, "net_contribution_usd": 1351583.16, "marketing_roi_pct": 2.1377}], "seg": [{"segment": "Enterprise", "total_customers": 508, "churned_customers": 65, "logo_churn_pct": 0.128, "monthly_churn_rate": 0.0116, "cac_usd": 1031.8, "avg_arpu_usd": 1800.04, "realized_revenue": 10950612.23, "net_profit_usd": 7563448.91, "net_profit_margin_pct": 0.6907}, {"segment": "Mid-Market", "total_customers": 1219, "churned_customers": 259, "logo_churn_pct": 0.2125, "monthly_churn_rate": 0.0215, "cac_usd": 593.08, "avg_arpu_usd": 703.09, "realized_revenue": 9175248.05, "net_profit_usd": 5467182.16, "net_profit_margin_pct": 0.5959}, {"segment": "SMB", "total_customers": 2083, "churned_customers": 682, "logo_churn_pct": 0.3274, "monthly_churn_rate": 0.0384, "cac_usd": 360.33, "avg_arpu_usd": 250.13, "realized_revenue": 4455585.99, "net_profit_usd": 1741100.68, "net_profit_margin_pct": 0.3908}, {"segment": "Startup", "total_customers": 1229, "churned_customers": 496, "logo_churn_pct": 0.4036, "monthly_churn_rate": 0.051, "cac_usd": 274.33, "avg_arpu_usd": 129.77, "realized_revenue": 1263758.62, "net_profit_usd": 250220.64, "net_profit_margin_pct": 0.198}], "coh_rows": [{"month": "2024-01", "vals": [100.0, 94.6, 93.9, 89.9, 84.5, 84.5, 82.4, 81.8, 77.7, 73.0, 71.0, 66.2]}, {"month": "2024-02", "vals": [100.0, 97.1, 93.7, 90.3, 85.1, 81.1, 78.9, 76.6, 73.1, 70.3, 67.4, 63.4]}, {"month": "2024-03", "vals": [100.0, 95.3, 93.0, 88.9, 85.4, 80.7, 76.6, 73.1, 71.9, 68.4, 65.5, 64.9]}, {"month": "2024-04", "vals": [100.0, 96.7, 92.3, 90.7, 86.3, 84.2, 79.8, 77.0, 73.2, 71.0, 68.3, 66.1]}, {"month": "2024-05", "vals": [100.0, 98.8, 92.9, 90.0, 87.6, 83.5, 80.6, 78.2, 75.3, 71.8, 70.0, 66.5]}, {"month": "2024-06", "vals": [100.0, 98.8, 92.4, 90.7, 84.9, 82.6, 78.5, 76.2, 73.3, 69.2, 66.9, 65.1]}, {"month": "2024-07", "vals": [100.0, 98.0, 95.5, 92.4, 90.4, 85.9, 80.8, 78.3, 76.8, 74.2, 72.2, 69.2]}, {"month": "2024-08", "vals": [100.0, 93.7, 91.6, 88.9, 86.8, 83.2, 80.0, 77.9, 75.8, 71.6, 69.0, 66.3]}, {"month": "2024-09", "vals": [100.0, 96.9, 92.2, 85.9, 82.8, 80.2, 79.2, 73.4, 71.4, 67.7, 66.7, 65.1]}, {"month": "2024-10", "vals": [100.0, 98.5, 95.4, 91.3, 87.2, 81.0, 78.0, 74.9, 72.8, 70.8, 70.8, 66.1]}, {"month": "2024-11", "vals": [100.0, 96.2, 93.4, 90.6, 85.9, 83.1, 77.9, 75.6, 71.8, 71.4, 69.0, 65.7]}, {"month": "2024-12", "vals": [100.0, 94.8, 91.0, 88.1, 83.3, 80.0, 77.6, 75.7, 73.3, 70.5, 68.6, 66.2]}]};
+new Chart(document.getElementById("ltvChart"), {
+  type:"bar",
+  data:{ labels:D.ch.map(x=>x.channel_name), datasets:[{
+    label:"LTV:CAC Ratio",
+    data:D.ch.map(x=>x.ltv_to_cac_ratio),
+    backgroundColor:D.ch.map(x=>x.ltv_to_cac_ratio>=3?"#10B981":(x.ltv_to_cac_ratio>=2?"#F59E0B":"#EF4444"))
+  }]},
+  options:{indexAxis:"y", plugins:{legend:{display:false}}}
+});
+new Chart(document.getElementById("segChart"), {
+  type:"bar",
+  data:{ labels:D.seg.map(x=>x.segment), datasets:[{
+    label:"Net Profit ($M)",
+    data:D.seg.map(x=>(x.net_profit_usd/1e6).toFixed(2)),
+    backgroundColor:"#1E3A5F"
+  }]},
+  options:{plugins:{legend:{display:false}}}
+});
+const colorFor = v => v===null?"#F8FAFC":`hsl(${Math.max(0,Math.min(125,(v-35)*1.9))},70%,75%)`;
+let html = "<thead><tr><th>Cohort</th>" + Array.from({length:12},(_,i)=>`<th>M${i}</th>`).join("") + "</tr></thead><tbody>";
+D.coh_rows.forEach(r => {
+  html += `<tr><th style="background:#334155">${r.month}</th>` + r.vals.map(v=>`<td style="background:${colorFor(v)}">${v===null?"":v+"%"}</td>`).join("") + "</tr>";
+});
+document.getElementById("cohTbl").innerHTML = html + "</tbody>";
+</script></body></html>

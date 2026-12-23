@@ -1,0 +1,7 @@
+channel_name,channel_type,customers_acquired,total_marketing_spend,cac_usd,arpu_usd,gross_margin_pct,monthly_churn_rate,ltv_usd,ltv_to_cac_ratio,cac_payback_months,realized_revenue,net_contribution_usd,marketing_roi_pct
+Organic / SEO,Organic,1144,227922.95,199.23,501.15,0.7246,0.0222,16390.81,82.27,0.5,6453243.38,4126099.01,18.103
+Referral Program,Earned,733,190649.85,260.1,467.22,0.7236,0.0182,18538.31,71.28,0.8,3911173.23,2408683.3,12.6341
+Email Nurture,Owned,707,146210.51,206.8,479.96,0.7243,0.0311,11167.03,54.0,0.6,3523913.33,2206586.89,15.0918
+Partner Network,Partner,614,351389.03,572.29,480.37,0.7238,0.0263,13212.63,23.09,1.6,3285862.88,1840698.94,5.2384
+Paid Search (SEM),Paid,1083,786412.17,726.14,510.56,0.7257,0.0401,9251.01,12.74,2.0,5707286.4,3088301.09,3.9271
+Paid Social,Paid,758,632247.23,834.1,460.39,0.7229,0.0752,4426.33,5.31,2.5,2963725.67,1351583.16,2.1377

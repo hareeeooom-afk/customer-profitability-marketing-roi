@@ -1,0 +1,5 @@
+segment,total_customers,churned_customers,logo_churn_pct,monthly_churn_rate,cac_usd,avg_arpu_usd,realized_revenue,net_profit_usd,net_profit_margin_pct
+Enterprise,508,65,0.128,0.0116,1031.8,1800.04,10950612.23,7563448.91,0.6907
+Mid-Market,1219,259,0.2125,0.0215,593.08,703.09,9175248.05,5467182.16,0.5959
+SMB,2083,682,0.3274,0.0384,360.33,250.13,4455585.99,1741100.68,0.3908
+Startup,1229,496,0.4036,0.051,274.33,129.77,1263758.62,250220.64,0.198
